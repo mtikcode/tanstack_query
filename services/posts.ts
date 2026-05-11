@@ -35,7 +35,7 @@ async function request(url: string, init?: RequestInit) {
 
 // ===== Dịch vụ =====
 export const postsService = {
-  async getAll(): Promise<PaginatedPosts> {
+  async getAll(): Promise<Post[]> {
     const res = await request(BASE, {
       cache: "no-store",
     });
@@ -44,14 +44,14 @@ export const postsService = {
 
   async getByPage(page: number): Promise<PaginatedPosts> {
     const res = await request(`${BASE}?page=${page}&_limit=10`);
-    return res.data;
+    return res;
   },
 
   async getById(id: number): Promise<Post> {
     const res = await request(`${BASE}/${id}`, {
       cache: "no-store",
     });
-    return res.data;
+    return res;
   },
 
   async create(data: CreatePostInput): Promise<Post> {

@@ -12,6 +12,7 @@ export interface CreatePostInput {
 }
 
 export interface PaginatedPosts {
+  slice(arg0: number, limit: number): Post[];
   data: Post[];
   page: number;
   limit: number;
@@ -35,22 +36,22 @@ async function request(url: string, init?: RequestInit) {
 // ===== Dịch vụ =====
 export const postsService = {
   async getAll(): Promise<PaginatedPosts> {
-    const data = await request(BASE, {
+    const res = await request(BASE, {
       cache: "no-store",
     });
-    return data;
+    return res.data;
   },
 
   async getByPage(page: number): Promise<PaginatedPosts> {
-    const data = await request(`${BASE}?page=${page}&_limit=10`);
-    return data;
+    const res = await request(`${BASE}?page=${page}&_limit=10`);
+    return res.data;
   },
 
   async getById(id: number): Promise<Post> {
-    const data = await request(`${BASE}/${id}`, {
+    const res = await request(`${BASE}/${id}`, {
       cache: "no-store",
     });
-    return data;
+    return res.data;
   },
 
   async create(data: CreatePostInput): Promise<Post> {
